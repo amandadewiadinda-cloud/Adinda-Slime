@@ -1,0 +1,173 @@
+import { motion, useScroll, useTransform } from "motion/react";
+import { Sparkles, ShoppingBag, Heart, Star, Palette, Zap } from "lucide-react";
+
+const SlimeCard = ({ name, color, type, price, icon: Icon }: any) => (
+  <motion.div
+    whileHover={{ y: -10, scale: 1.02 }}
+    className="bg-white rounded-[40px] p-6 shadow-xl border-4 border-zinc-100 flex flex-col gap-4 relative overflow-hidden group"
+  >
+    <div 
+      className="absolute top-0 left-0 w-full h-2 group-hover:h-3 transition-all"
+      style={{ backgroundColor: color }}
+    />
+    <div 
+      className="w-20 h-20 slime-blob animate-blob flex items-center justify-center self-center mb-2"
+      style={{ backgroundColor: `${color}33` }}
+    >
+      <Icon size={40} style={{ color }} />
+    </div>
+    <div>
+      <h3 className="font-bubble text-2xl text-zinc-800">{name}</h3>
+      <p className="text-zinc-500 text-sm font-medium">{type}</p>
+    </div>
+    <div className="flex justify-between items-center mt-2">
+      <span className="font-bold text-xl text-zinc-900">${price}</span>
+      <button className="bg-zinc-900 text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 hover:bg-zinc-800 transition-colors">
+        <ShoppingBag size={14} /> Add
+      </button>
+    </div>
+  </motion.div>
+);
+
+export default function App() {
+  const { scrollYProgress } = useScroll();
+  const titleY = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
+
+  const slimes = [
+    { name: "Neon Glow", color: "#32cd32", type: "Clear Slime", price: "12.99", icon: Zap },
+    { name: "Pink Cloud", color: "#ff00ff", type: "Cloud Slime", price: "14.50", icon: Heart },
+    { name: "Galaxtic Grape", color: "#9b30ff", type: "Butter Slime", price: "15.99", icon: Sparkles },
+    { name: "Solar Zest", color: "#ffff00", type: "Crunchy Slime", price: "13.00", icon: Star },
+  ];
+
+  return (
+    <div className="min-h-screen relative">
+      {/* Background Blobs */}
+      <div className="fixed inset-0 z-[-1] opacity-20 pointer-events-none">
+        <div className="absolute top-1/4 -left-20 w-80 h-80 bg-slime-pink slime-blob blur-3xl animate-blob" />
+        <div className="absolute top-2/3 -right-20 w-96 h-96 bg-slime-green slime-blob blur-3xl animate-blob delay-700" />
+        <div className="absolute -bottom-10 left-1/2 w-64 h-64 bg-slime-purple slime-blob blur-3xl animate-blob delay-1000" />
+      </div>
+
+      {/* Navigation */}
+      <nav className="p-6 flex justify-between items-center sticky top-0 bg-zinc-50/80 backdrop-blur-md z-50">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="font-bubble text-3xl tracking-tight text-slime-pink flex items-center gap-2"
+        >
+          <div className="w-8 h-8 bg-slime-pink slime-blob animate-pulse" />
+          Adinda Slime
+        </motion.div>
+        <div className="hidden md:flex gap-8 font-semibold text-zinc-600">
+          <a href="#" className="hover:text-slime-pink transition-colors">Shop</a>
+          <a href="#" className="hover:text-slime-pink transition-colors">Reviews</a>
+          <a href="#" className="hover:text-slime-pink transition-colors">Custom</a>
+          <a href="#" className="hover:text-slime-pink transition-colors">About</a>
+        </div>
+        <button className="bg-white border-2 border-zinc-100 p-3 rounded-full hover:bg-zinc-50 transition-colors shadow-sm">
+          <ShoppingBag size={20} />
+        </button>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="px-6 py-20 flex flex-col items-center text-center max-w-5xl mx-auto relative overflow-hidden">
+        <motion.div
+          style={{ y: titleY }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="relative"
+        >
+          <motion.h1 
+            className="font-bubble text-7xl md:text-9xl text-zinc-900 leading-[0.9] mb-4 relative z-10"
+          >
+            Adinda <br />
+            <span className="text-slime-green">Slime</span>
+          </motion.h1>
+          <div className="absolute -top-10 -right-10 w-24 h-24 bg-slime-yellow slime-blob blur-2xl opacity-50" />
+          <div className="absolute top-1/2 -left-20 w-32 h-32 bg-slime-pink slime-blob blur-2xl opacity-30" />
+        </motion.div>
+
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="text-xl md:text-2xl text-zinc-500 font-medium max-w-2xl mb-10"
+        >
+          Handcrafted, squishy, and uniquely satisfying. Explore the rainbow of textures made by Adinda.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="flex flex-wrap justify-center gap-4"
+        >
+          <button className="bg-slime-pink text-white px-10 py-5 rounded-full text-xl font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-lg shadow-slime-pink/20">
+            Shop Catalog <ShoppingBag />
+          </button>
+          <button className="bg-white text-zinc-900 border-4 border-zinc-100 px-10 py-5 rounded-full text-xl font-bold hover:bg-zinc-50 transition-colors flex items-center gap-2">
+            Build Your Own <Palette />
+          </button>
+        </motion.div>
+      </section>
+
+      {/* Products Grid */}
+      <section className="px-6 py-20 bg-white/50 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-end mb-12">
+            <div>
+              <span className="text-slime-purple font-bold uppercase tracking-widest text-sm mb-2 block">Favorites</span>
+              <h2 className="font-bubble text-5xl text-zinc-900">Sweet Textures</h2>
+            </div>
+            <button className="font-bold text-zinc-400 hover:text-zinc-900 transition-colors underline underline-offset-8 decoration-2 decoration-slime-green">
+              View All
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {slimes.map((slime, i) => (
+              <SlimeCard key={i} {...slime} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Badges */}
+      <section className="px-6 py-32 bg-zinc-950 text-white overflow-hidden relative">
+        <div className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-white to-transparent pointer-events-none opacity-5" />
+        
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-20 relative z-10">
+          <div className="flex flex-col items-center text-center gap-4">
+            <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center">
+              <Sparkles className="text-slime-yellow" />
+            </div>
+            <h3 className="text-2xl font-bubble">Pure Ingredients</h3>
+            <p className="text-zinc-500">Only the best borax and glue combinations for that perfect pull.</p>
+          </div>
+          <div className="flex flex-col items-center text-center gap-4">
+            <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center">
+              <Heart className="text-slime-pink" />
+            </div>
+            <h3 className="text-2xl font-bubble">Handmade with Love</h3>
+            <p className="text-zinc-500">Every batch is mixed, scented, and tested by Adinda herself.</p>
+          </div>
+          <div className="flex flex-col items-center text-center gap-4">
+            <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center">
+              <ShoppingBag className="text-slime-green" />
+            </div>
+            <h3 className="text-3xl font-bubble">Eco-Friendly</h3>
+            <p className="text-zinc-500">Sustainable packaging because we love our planet as much as slime.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="p-12 text-center text-zinc-400 border-t border-zinc-100 bg-white">
+        <div className="font-bubble text-2xl text-slime-pink mb-4">Adinda Slime</div>
+        <p className="text-sm font-medium">© {new Date().getFullYear()} Adinda Slime. Stay Squishy! ✨</p>
+      </footer>
+    </div>
+  );
+}
